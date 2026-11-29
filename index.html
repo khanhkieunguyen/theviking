@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Viking · Đặt món</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F2F5EF;--card:#fff;--ink:#172319;--mut:#5f6e64;--g:#1F5A3A;--gt:#fff;--amb:#A8681A;--red:#B23A32;--line:#d9e0d6;--soft:#E3ECE1;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111713;--card:#1b251e;--ink:#e8eee9;--mut:#93a097;--g:#6FB58F;--gt:#0d1812;--amb:#E0A24A;--red:#E57B72;--line:#2b372f;--soft:#25322a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#111713;--card:#1b251e;--ink:#e8eee9;--mut:#93a097;--g:#6FB58F;--gt:#0d1812;--amb:#E0A24A;--red:#E57B72;--line:#2b372f;--soft:#25322a;color-scheme:dark}
+*,*:before,*:after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.4 "Be Vietnam Pro",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
+main{max-width:560px;margin:0 auto;padding:12px 14px 110px}
+.top{display:flex;align-items:center;justify-content:space-between;margin:2px 0 10px}
+.top h1{margin:0;font-size:22px;font-weight:800;color:var(--g)}
+.pill{height:40px;padding:0 14px;border-radius:20px;background:var(--soft);font-weight:600;font-size:14px}
+.notice{background:var(--amb);color:#fff;border-radius:12px;padding:10px 12px;margin-bottom:10px;font-size:14px;font-weight:600}
+.notice.cl{background:var(--red)}
+.bn{position:relative;height:132px;border-radius:16px;overflow:hidden;margin-bottom:12px;background:var(--g)}
+.sl{position:absolute;inset:0;padding:16px 16px 22px;color:#fff;display:flex;flex-direction:column;justify-content:center;gap:4px;opacity:0;transition:opacity .6s}
+.sl.on{opacity:1}.sl b{font-size:19px;font-weight:800}.sl span{font-size:14px;opacity:.95}
+.dots{position:absolute;bottom:8px;left:0;right:0;display:flex;justify-content:center;gap:6px}
+.dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.5)}.dots i.on{background:#fff}
+@media(prefers-reduced-motion:reduce){.sl{transition:none}}
+.cats{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;gap:8px;overflow-x:auto;padding:8px 0;background:var(--bg);margin:0 -14px;padding-left:14px;padding-right:14px}
+.chip{min-height:42px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);font-weight:600;background:var(--card);white-space:nowrap}
+.chip.on{background:var(--g);color:var(--gt);border-color:var(--g)}
+.card{display:flex;gap:12px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;margin-bottom:10px}
+.card:disabled{opacity:.55}
+.th{position:relative;flex:none;width:88px;height:88px;border-radius:12px;overflow:hidden;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800;color:var(--g)}
+.th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card .bd{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.card b{font-weight:600}.card small{color:var(--mut);font-size:13px}.tag{color:var(--red);font-size:13px;font-weight:600}
+.cartbar{position:fixed;left:0;right:0;bottom:0;z-index:25;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));background:var(--bg);max-width:560px;margin:0 auto}
+.big{width:100%;min-height:56px;border-radius:14px;background:var(--g);color:var(--gt);font-weight:800;padding:0 16px;display:flex;align-items:center;justify-content:space-between}
+.big.c{justify-content:center}.big:disabled{opacity:.5}
+.big.alt{background:var(--card);color:var(--g);border:2px solid var(--g)}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:40;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--card);width:100%;max-width:560px;max-height:94%;overflow-y:auto;border-radius:20px 20px 0 0;padding:0 16px calc(16px + env(safe-area-inset-bottom,0px))}
+.sheet .hero{position:relative;height:170px;margin:0 -16px 12px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:56px;font-weight:800;color:var(--g);overflow:hidden;border-radius:20px 20px 0 0}
+.sheet .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sheet h3{margin:14px 0 10px;font-size:19px}.sheet h4{margin:0 0 6px;font-size:13px;color:var(--mut);font-weight:600}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.qty{display:flex;align-items:center;gap:14px;margin-bottom:14px}.qty button{width:48px;height:48px;border-radius:12px;background:var(--soft);font-size:24px}.qty b{font-size:20px;min-width:28px;text-align:center}
+.x{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:20px;background:rgba(0,0,0,.45);color:#fff;font-size:18px;z-index:2}
+.ln{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}.ln span{flex:1}
+.ln button{width:36px;height:36px;border-radius:10px;background:var(--soft);font-size:18px}
+.fld{display:block;margin-bottom:10px}.fld small{display:block;color:var(--mut);font-size:13px;margin-bottom:3px}
+.fld input,.fld textarea{width:100%;border-radius:12px;border:1.5px solid var(--line);background:var(--card);padding:12px}
+.tot{display:flex;justify-content:space-between;font-weight:800;font-size:18px;margin:12px 0}
+.msg{padding:12px;border-radius:12px;background:var(--soft);font-size:14px;margin-bottom:12px}
+.bar{height:10px;border-radius:5px;background:var(--soft);overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--g)}
+.qr{display:block;max-width:240px;width:100%;margin:8px auto;border-radius:12px;background:#fff}
+.foot{text-align:center;margin-top:18px}.foot button{color:var(--mut);font-size:13px;padding:8px}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(90px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;z-index:60;font-size:14px;display:none;max-width:92%}
+.hp{position:absolute;left:-9999px}
+</style></head><body>
+<div id="app"></div><div id="ov"></div><div id="toast"></div>
+<script src="cau-hinh.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const fmt=n=>Math.round(n||0).toLocaleString('vi-VN')+'đ';
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
+const slug=s=>s.toLowerCase().replace(/đ/g,'d').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const norm=v=>{let s=String(v||'').replace(/\D/g,'');if(s.indexOf('84')===0)s='0'+s.slice(2);return s};
+const LS=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const SZ={M:'M',L:'L',Lit:'1 Lít',C:'',G:'Gói'};
+const TOPS=['Trân châu trắng','Trân châu Oolong','Thạch dừa','Thạch sương sáo'],SUG=['100% đường','Ít đường','Không đường'],ICE=['Đá bình thường','Ít đá','Không đá'];
+const G=[
+[['Trà Chanh Hà Nội',{L:12,Lit:15}],['Trà Tắc',{L:12,Lit:15}],['Trà Chanh Hà Nội Olong',{L:17,Lit:20}],['Trà Tắc Olong',{L:17,Lit:20}]],
+[['Chanh Giã Tay Lài',{L:25,Lit:30}],['Chanh Giã Tay Olong',{L:25,Lit:30}],['Dừa Tươi Chanh Giã',{L:28,Lit:35}]],
+[['Trà Đào Cam Sả',{L:25,Lit:30}],['Trà Thạch Đào',{M:28,L:33,Lit:40}],['Trà Sen Vàng',{M:28,L:33}],['Yaourt Matcha',{L:30}],['Yaourt Chocolate',{L:30}],['Cam Mật Ong',{L:15,Lit:20}]],
+[['Matcha Latte Sữa Tươi',{L:30,Lit:40}],['Matcha Latte Sữa Hạt',{L:35,Lit:45}],['Dừa Thơm Tắc',{L:25,Lit:30}],['Dừa Tươi Matcha',{L:30,Lit:45}],['Sương Sáo Olong Kem Muối',{L:25}],['Sương Sáo Sữa Tươi',{L:25}]],
+[['Cà Phê Sữa Đá',{M:20,L:25}],['Cà Phê Sương Sáo',{L:30}],['Cà Phê Kem Dẻo/Tiramisu',{L:32}],['Cà Phê Đen',{M:15,L:20}],['Cà Phê Muối',{M:22,L:27}],['Bạc Xỉu',{M:22,L:27}],['Cà Phê Matcha',{M:25,L:30}]]];
+const BM=[['Chả Cá',{C:20}],['Chả Cá Trứng',{C:25}],['Ốp La',{C:20}],['Chả Cá Lắc',{C:20}],['Chả Cá Đặc Biệt Khác',{C:30}]];
+const TTN=[['Móc Câu Truyền Thống 19',{G:38}],['Móc Câu Ngon 29',{G:58}],['Móc Câu Đặc Sản 37',{G:74}],['Móc Câu Đặc Biệt 45',{G:90}],['Móc Câu Hảo Hạng 60',{G:120}],['Tôm Nõn Hảo Hạng',{G:95}]];
+const FAV=['Trà Chanh Hà Nội','Trà Tắc','Trà Tắc Olong','Dừa Thơm Tắc','Chanh Giã Tay Lài','Trà Đào Cam Sả','Cam Mật Ong','Cà Phê Sữa Đá','Bạc Xỉu'];
+const GN=['Trà chanh, tắc','Chanh giã tay','Trà nhiệt đới','Matcha, dừa, sương sáo','Cà phê'];
+const CATS=[{n:'Bán chạy',it:FAV.map(x=>G.flat().find(m=>m[0]===x))},{n:'Bánh mì',k:1,it:BM},...G.map((it,i)=>({n:GN[i],it})),{n:'Trà Thái Nguyên',k:1,it:TTN}];
+const DEF=[{t:'Chào mừng đến '+CFG.SHOP,d:'Chọn món, điền thông tin, quán giao tận nơi cho bạn.'}];
+let CONF={banners:[],notice:'',closed:false,soldOut:[],perPoint:10000,threshold:100,gift:''};
+let cat=0,cart=LS('vk-c-cart',[]),prof=LS('vk-c-prof',{name:'',phone:'',addr:'',company:'',note:''}),pts=null,pay='cash',redeem=false,busy=false,bi=0,sh=null,panel=null,done=null,tm;
+const isD=c=>!CATS[c].k,sold=n=>CONF.soldOut.some(x=>x.trim().toLowerCase()===n.toLowerCase());
+const thumb=(n,cls)=>`<div class="${cls}"><span>${esc(n.charAt(0))}</span><img loading="lazy" alt="" src="img/${slug(n)}.jpg" data-s="${slug(n)}"></div>`;
+const optTxt=l=>[l.su&&l.su!==SUG[0]?l.su:'',l.ic&&l.ic!==ICE[0]?l.ic:'',l.t.length?'+ '+l.t.join(', '):''].filter(Boolean).join(' · ');
+const lineTxt=l=>`${l.q}× ${l.n}${l.s?' ('+l.s+')':''}${optTxt(l)?' · '+optTxt(l):''}`;
+const total=()=>sum(cart,l=>l.p*l.q);
+const price=()=>CATS[sh.c].it[sh.i][1][sh.s]*1000+(isD(sh.c)?sh.t.length*5000:0);
+
+function bannerHtml(){const L=CONF.banners.length?CONF.banners:DEF;if(bi>=L.length)bi=0;
+ return `<div class="bn">${L.map((b,i)=>{const c=/^#[0-9a-f]{3,8}$/i.test(b.c||'')?b.c:'',im=/^https:\/\//.test(b.i||'')?b.i:'';
+  return `<div class="sl ${i===bi?'on':''}" style="${c?'background:'+c+';':''}${im?`background-image:linear-gradient(90deg,rgba(0,0,0,.6),rgba(0,0,0,.1)),url('${esc(im)}');background-size:cover;background-position:center`:''}"><b>${esc(b.t)}</b><span>${esc(b.d)}</span></div>`}).join('')}<div class="dots">${L.map((_,i)=>`<i class="${i===bi?'on':''}"></i>`).join('')}</div></div>`}
+
+function R(){
+ const c=CATS[cat];
+ $('#app').innerHTML=`<main><div class="top"><h1>${esc(CFG.SHOP)}</h1><button class="pill" data-a="pts">Điểm của tôi</button></div>
+ ${CONF.closed?'<div class="notice cl">Quán tạm ngưng nhận đơn. Bạn vẫn xem được menu nhé.</div>':''}${CONF.notice?`<div class="notice">${esc(CONF.notice)}</div>`:''}
+ ${bannerHtml()}
+ <div class="cats">${CATS.map((x,i)=>`<button class="chip ${cat===i?'on':''}" data-a="cat" data-i="${i}">${esc(x.n)}</button>`).join('')}</div>
+ ${c.it.map((m,i)=>{const so=sold(m[0]),ks=Object.keys(m[1]);return `<button class="card" data-a="open" data-i="${i}" ${so?'disabled':''}>${thumb(m[0],'th')}<div class="bd"><b>${esc(m[0])}</b><small>${ks.map(z=>(SZ[z]?SZ[z]+' ':'')+m[1][z]+'k').join(' · ')}</small>${so?'<span class="tag">Tạm hết</span>':''}</div></button>`}).join('')}
+ <p class="foot"><button data-a="theme">Giao diện sáng/tối</button></p></main>
+ ${cart.length?`<div class="cartbar"><button class="big" data-a="cart"><span>Xem giỏ hàng (${sum(cart,l=>l.q)})</span><span>${fmt(total())}</span></button></div>`:''}`;
+ ov()}
+
+function ov(){
+ let h='';
+ if(sh){const m=CATS[sh.c].it[sh.i],ks=Object.keys(m[1]),d=isD(sh.c);
+  h=`<div class="ov" data-a="close"><div class="sheet"><div class="hero"><button class="x" data-a="close" aria-label="Đóng">✕</button><span>${esc(m[0].charAt(0))}</span><img alt="" src="img/${slug(m[0])}.jpg" data-s="${slug(m[0])}"></div>
+  <h3>${esc(m[0])}</h3>
+  ${ks.length>1||SZ[ks[0]]?`<h4>${ks[0]==='G'?'Quy cách':'Size'}</h4><div class="row">${ks.map(z=>`<button class="chip ${sh.s===z?'on':''}" data-a="sz" data-s="${z}">${SZ[z]||'Phần'} · ${m[1][z]}k</button>`).join('')}</div>`:''}
+  ${d?`<h4>Topping +5k</h4><div class="row">${TOPS.map((t,i)=>`<button class="chip ${sh.t.includes(t)?'on':''}" data-a="tp" data-i="${i}">${t}</button>`).join('')}</div>
+  <h4>Đường</h4><div class="row">${SUG.map(t=>`<button class="chip ${sh.su===t?'on':''}" data-a="su" data-v="${t}">${t}</button>`).join('')}</div>
+  <h4>Đá</h4><div class="row">${ICE.map(t=>`<button class="chip ${sh.ic===t?'on':''}" data-a="ic" data-v="${t}">${t}</button>`).join('')}</div>`:''}
+  <div class="qty"><button data-a="qn" data-d="-1" aria-label="Bớt">−</button><b>${sh.q}</b><button data-a="qn" data-d="1" aria-label="Thêm">+</button></div>
+  <button class="big" data-a="add"><span>Thêm vào giỏ</span><span>${fmt(price()*sh.q)}</span></button></div></div>`}
+ else if(panel==='cart')h=vCart();
+ else if(panel==='pts')h=vPts();
+ else if(panel==='done')h=vDone();
+ $('#ov').innerHTML=h}
+
+function vCart(){
+ const t=total(),fld=(id,l,v,ph,tag)=>`<label class="fld"><small>${l}</small>${tag==='ta'?`<textarea id="${id}" rows="2" placeholder="${ph}">${esc(v)}</textarea>`:`<input id="${id}" value="${esc(v)}" placeholder="${ph}" ${id==='fp'?'inputmode="tel"':''}>`}</label>`;
+ const can=pts&&pts.phone===norm(prof.phone)&&pts.points>=CONF.threshold;
+ return `<div class="ov" data-a="close"><div class="sheet"><button class="x" data-a="close" aria-label="Đóng" style="top:8px">✕</button>
+ <h3>Giỏ hàng của bạn</h3>
+ ${cart.map((l,i)=>`<div class="ln"><span>${esc(lineTxt(l))}</span><b>${fmt(l.p*l.q)}</b><button data-a="dec" data-i="${i}" aria-label="Bớt">−</button><button data-a="inc" data-i="${i}" aria-label="Thêm">+</button></div>`).join('')}
+ <div class="tot"><span>Tạm tính</span><span>${fmt(t)}</span></div><p class="msg">${esc(CFG.SHIP)}</p>
+ <h3 style="margin-top:6px">Thông tin giao hàng</h3>
+ ${fld('fn','Tên của bạn *',prof.name,'Nguyễn Văn A')}${fld('fp','Số điện thoại *',prof.phone,'09xx xxx xxx')}${fld('fa','Địa chỉ giao *',prof.addr,'Số nhà, đường, phường...','ta')}${fld('fc','Tên công ty / toà nhà (không bắt buộc)',prof.company,'Để quán dễ tìm')}${fld('fo','Ghi chú cho quán (không bắt buộc)',prof.note||'','Ví dụ: gọi trước khi tới','ta')}
+ <h4>Thanh toán</h4><div class="row"><button class="chip ${pay==='cash'?'on':''}" data-a="pay" data-v="cash">Tiền mặt khi nhận</button><button class="chip ${pay==='bank'?'on':''}" data-a="pay" data-v="bank">Chuyển khoản</button></div>
+ ${can?`<div class="row"><button class="chip ${redeem?'on':''}" data-a="rd">Dùng ${CONF.threshold} điểm đổi quà: ${esc(CONF.gift)}</button></div>`:''}
+ <input class="hp" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+ ${CONF.closed?'<p class="msg">Quán đang tạm ngưng nhận đơn.</p>':''}
+ ${CFG.API?`<button class="big c" data-a="send" ${busy||CONF.closed?'disabled':''}>${busy?'Đang gửi...':'Gửi đơn cho quán · '+fmt(t)}</button>`:''}
+ ${CFG.ZALO?`<button class="big c alt" data-a="zalo" style="margin-top:10px" ${CONF.closed?'disabled':''}>Gửi qua Zalo</button><p class="msg" style="margin-top:8px">Nút Zalo sẽ sao chép nội dung đơn rồi mở Zalo của quán. Bạn chỉ cần dán và gửi.</p>`:''}
+ </div></div>`}
+
+function vPts(){
+ const r=pts&&pts.phone===norm(prof.phone)?pts:null,per=CONF.perPoint;
+ return `<div class="ov" data-a="close"><div class="sheet"><button class="x" data-a="close" aria-label="Đóng" style="top:8px">✕</button><h3>Điểm tích luỹ</h3>
+ <p class="msg">Cứ ${fmt(per)} được 1 điểm. Đủ ${CONF.threshold} điểm đổi quà: ${esc(CONF.gift||'quán sẽ báo sau')}. Điểm được cộng khi đơn đã giao xong.</p>
+ ${CFG.API?`<label class="fld"><small>Số điện thoại đã đặt hàng</small><input id="pp" inputmode="tel" value="${esc(prof.phone)}" placeholder="09xx xxx xxx"></label><button class="big c" data-a="getp">Xem điểm của tôi</button>`:'<p class="msg">Tính năng này đang được chuẩn bị.</p>'}
+ ${r?`<h3>Bạn có ${r.points} điểm</h3><div class="bar"><i style="width:${Math.min(100,Math.round(r.points/CONF.threshold*100))}%"></i></div><p class="msg">${r.points>=CONF.threshold?'Bạn đủ điểm đổi quà! Chọn "Dùng điểm" khi đặt đơn kế tiếp.':'Còn '+(CONF.threshold-r.points)+' điểm nữa là đổi được quà.'}</p>`:''}</div></div>`}
+
+function vDone(){
+ const b=CFG.BANK,qr=pay==='bank'&&b.id&&b.acc?`<p class="msg">Chuyển khoản theo mã QR dưới đây (nội dung: <b>${esc(done.ref)}</b>). Quán sẽ xác nhận khi nhận được tiền.</p><img class="qr" alt="Mã QR chuyển khoản" src="https://img.vietqr.io/image/${encodeURIComponent(b.id)}-${encodeURIComponent(b.acc)}-compact2.png?amount=${done.total}&addInfo=${encodeURIComponent(done.ref)}&accountName=${encodeURIComponent(b.name)}">`:'';
+ return `<div class="ov" data-a="noop"><div class="sheet"><h3>${done.zalo?'Đã sao chép đơn, hãy dán vào Zalo':'Quán đã nhận đơn của bạn!'}</h3>
+ ${done.id?`<p class="msg">Mã đơn: <b>${esc(done.id)}</b><br>Quán sẽ gọi hoặc nhắn Zalo xác nhận và báo phí giao.</p>`:''}
+ ${done.zalo?`<p class="msg">Nếu Zalo chưa mở, bạn mở Zalo quán và dán nội dung sau:</p><textarea readonly rows="7" style="width:100%;border-radius:12px;border:1.5px solid var(--line);background:var(--card);padding:10px;font-size:13px">${esc(done.text)}</textarea>`:''}
+ ${done.zalo?`<a class="big c" href="https://zalo.me/${norm(CFG.ZALO)}" target="_blank" rel="noopener" style="text-decoration:none;margin-bottom:10px">Mở Zalo của quán</a>`:''}${qr}<button class="big c" data-a="fin" style="margin-top:12px">Xong</button></div></div>`}
+
+function orderText(){
+ return `ĐƠN HÀNG - ${CFG.SHOP}\n`+cart.map(lineTxt).join('\n')+`\nTạm tính: ${fmt(total())} (chưa gồm phí giao)\nTên: ${prof.name}\nSĐT: ${norm(prof.phone)}\nĐịa chỉ: ${prof.addr}${prof.company?'\nCông ty/Toà nhà: '+prof.company:''}\nThanh toán: ${pay==='bank'?'Chuyển khoản':'Tiền mặt khi nhận'}${redeem?'\nĐổi điểm: Có':''}${prof.note?'\nGhi chú: '+prof.note:''}`}
+function check(){
+ const p=norm(prof.phone);
+ if(!cart.length)return 'Giỏ hàng đang trống';
+ if(!prof.name.trim())return 'Vui lòng nhập tên';
+ if(p.length<9||p.length>11)return 'Số điện thoại chưa đúng';
+ if(!prof.addr.trim())return 'Vui lòng nhập địa chỉ giao';
+ return ''}
+function say(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(tm);tm=setTimeout(()=>e.style.display='none',2600)}
+async function api(url,opt){const c=new AbortController(),t=setTimeout(()=>c.abort(),12000);try{const r=await fetch(url,Object.assign({signal:c.signal},opt||{}));return await r.json()}finally{clearTimeout(t)}}
+
+const mkOrder=src=>({action:'order',src,name:prof.name.trim(),phone:norm(prof.phone),addr:prof.addr.trim(),company:(prof.company||'').trim(),note:(prof.note||'').trim(),pay,redeem:redeem?'Có':'Không',total:total(),hp:'',items:cart.map(l=>({n:l.n,s:l.s,t:l.t,su:l.su,ic:l.ic,q:l.q,p:l.p}))});
+const A={
+ cat:b=>{cat=+b.dataset.i;R();scrollTo(0,0)},
+ theme:()=>{const r=document.documentElement,c=r.getAttribute('data-theme');r.setAttribute('data-theme',c==='dark'?'light':c==='light'?'dark':(matchMedia('(prefers-color-scheme:dark)').matches?'light':'dark'))},
+ open:b=>{const i=+b.dataset.i,m=CATS[cat].it[i];sh={c:cat,i,s:Object.keys(m[1])[0],t:[],su:SUG[0],ic:ICE[0],q:1};ov()},
+ close:()=>{if(panel==='done')return;sh=null;panel=null;ov()},noop:()=>{},
+ sz:b=>{sh.s=b.dataset.s;ov()},su:b=>{sh.su=b.dataset.v;ov()},ic:b=>{sh.ic=b.dataset.v;ov()},
+ tp:b=>{const n=TOPS[+b.dataset.i],k=sh.t.indexOf(n);k<0?sh.t.push(n):sh.t.splice(k,1);ov()},
+ qn:b=>{sh.q=Math.max(1,sh.q+ +b.dataset.d);ov()},
+ add:()=>{const m=CATS[sh.c].it[sh.i],d=isD(sh.c),l={n:m[0],s:SZ[sh.s],t:d?sh.t.slice().sort():[],su:d?sh.su:'',ic:d?sh.ic:'',q:sh.q,p:price()};
+  const f=cart.find(x=>x.n===l.n&&x.s===l.s&&x.t.join()===l.t.join()&&x.su===l.su&&x.ic===l.ic);f?f.q+=l.q:cart.push(l);put('vk-c-cart',cart);sh=null;R();say('Đã thêm vào giỏ')},
+ cart:()=>{panel='cart';ov()},
+ dec:b=>{const i=+b.dataset.i;cart[i].q--;if(cart[i].q<1)cart.splice(i,1);put('vk-c-cart',cart);if(!cart.length)panel=null;R()},
+ inc:b=>{cart[+b.dataset.i].q++;put('vk-c-cart',cart);R()},
+ pay:b=>{pay=b.dataset.v;ov()},rd:()=>{redeem=!redeem;ov()},
+ pts:()=>{panel='pts';ov()},
+ getp:async()=>{const p=norm($('#pp').value);if(p.length<9)return say('Số điện thoại chưa đúng');prof.phone=p;put('vk-c-prof',prof);
+  try{const j=await api(CFG.API+'?action=points&phone='+p);if(!j.ok)throw 0;pts={phone:p,points:j.points};ov()}catch(e){say('Chưa xem được điểm, thử lại sau nhé')}},
+ send:async()=>{const er=check();if(er)return say(er);if($('#hp')&&$('#hp').value)return;busy=true;ov();
+  const o=mkOrder('Web');
+  try{const j=await api(CFG.API,{method:'POST',body:JSON.stringify(o)});if(!j.ok){busy=false;ov();return say(j.msg||'Gửi chưa được, thử lại nhé')}
+   done={id:j.id,ref:j.id,total:o.total};panel='done';cart=[];redeem=false;put('vk-c-cart',cart);busy=false;R()}
+  catch(e){busy=false;ov();say('Mạng chưa ổn, bạn thử lại hoặc gửi qua Zalo nhé')}},
+ zalo:async()=>{const er=check();if(er)return say(er);const text=orderText();if(CFG.API){api(CFG.API,{method:'POST',body:JSON.stringify(mkOrder('Zalo'))}).catch(()=>{})}
+  try{await navigator.clipboard.writeText(text)}catch(e){}
+  done={zalo:1,text,ref:norm(prof.phone),total:total()};panel='done';cart=[];redeem=false;put('vk-c-cart',cart);R()},
+ fin:()=>{panel=null;done=null;R();scrollTo(0,0)}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||!A[b.dataset.a])return;if(b.classList.contains('ov')&&e.target.closest('.sheet'))return;A[b.dataset.a](b)});
+document.addEventListener('input',e=>{const k={fn:'name',fp:'phone',fa:'addr',fc:'company',fo:'note'}[e.target.id];if(k){prof[k]=e.target.value;put('vk-c-prof',prof)}});
+document.addEventListener('error',e=>{const i=e.target;if(!i||i.tagName!=='IMG'||!i.dataset.s)return;if(!i.dataset.t){i.dataset.t=1;i.src='img/'+i.dataset.s+'.webp'}else i.remove()},true);
+setInterval(()=>{const L=CONF.banners.length?CONF.banners:DEF;if(L.length<2||matchMedia('(prefers-reduced-motion:reduce)').matches)return;bi=(bi+1)%L.length;
+ document.querySelectorAll('.sl').forEach((e,i)=>e.classList.toggle('on',i===bi));document.querySelectorAll('.dots i').forEach((e,i)=>e.classList.toggle('on',i===bi))},5000);
+(async()=>{if(!CFG.API)return;try{const j=await api(CFG.API+'?action=config');if(j&&j.ok){Object.assign(CONF,j);R()}}catch(e){}})();
+R();
+</script></body></html>
