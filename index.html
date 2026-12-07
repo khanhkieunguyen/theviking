@@ -77,7 +77,7 @@ const G=[
 [['Matcha Latte Sữa Tươi',{L:30,Lit:40}],['Matcha Latte Sữa Hạt',{L:35,Lit:45}],['Dừa Thơm Tắc',{L:25,Lit:30}],['Dừa Tươi Matcha',{L:30,Lit:45}],['Sương Sáo Olong Kem Muối',{L:25}],['Sương Sáo Sữa Tươi',{L:25}]],
 [['Cà Phê Sữa Đá',{M:20,L:25}],['Cà Phê Sương Sáo',{L:30}],['Cà Phê Kem Dẻo/Tiramisu',{L:32}],['Cà Phê Đen',{M:15,L:20}],['Cà Phê Muối',{M:22,L:27}],['Bạc Xỉu',{M:22,L:27}],['Cà Phê Matcha',{M:25,L:30}]]];
 const BM=[['Chả Cá',{C:20}],['Chả Cá Trứng',{C:25}],['Ốp La',{C:20}],['Chả Cá Lắc',{C:20}],['Chả Cá Đặc Biệt Khác',{C:30}]];
-const TTN=[['Móc Câu Truyền Thống 19',{G:38}],['Móc Câu Ngon 29',{G:58}],['Móc Câu Đặc Sản 37',{G:74}],['Móc Câu Đặc Biệt 45',{G:90}],['Móc Câu Hảo Hạng 60',{G:120}],['Tôm Nõn Hảo Hạng',{G:95}]];
+const TTN=[['Móc Câu Truyền Thống (200g)',{G:38}],['Móc Câu Ngon (200g)',{G:58}],['Móc Câu Đặc Sản (200g)',{G:74}],['Móc Câu Đặc Biệt (200g)',{G:90}],['Móc Câu Hảo Hạng (200g)',{G:120}],['Tôm Nõn Hảo Hạng (100g)',{G:95}]];
 const FAV=['Dừa Thơm Tắc','Trà Tắc Olong','Chanh Giã Tay Lài','Trà Đào Cam Sả','Matcha Latte Sữa Tươi','Matcha Latte Sữa Hạt','Dừa Tươi Matcha','Cà Phê Kem Dẻo/Tiramisu','Cà Phê Matcha'];
 const GN=['Trà chanh, tắc','Chanh giã tay','Trà nhiệt đới','Matcha, dừa, sương sáo','Cà phê'];
 const CATS=[{n:'Best Seller',it:FAV.map(x=>G.flat().find(m=>m[0]===x))},{n:'Bánh mì',k:1,it:BM},...G.map((it,i)=>({n:GN[i],it})),{n:'Trà Thái Nguyên',k:1,it:TTN}];
@@ -175,7 +175,7 @@ const A={
  sz:b=>{sh.s=b.dataset.s;ov()},su:b=>{sh.su=b.dataset.v;ov()},ic:b=>{sh.ic=b.dataset.v;ov()},
  tp:b=>{const n=TOPS[+b.dataset.i],k=sh.t.indexOf(n);k<0?sh.t.push(n):sh.t.splice(k,1);ov()},
  qn:b=>{sh.q=Math.max(1,sh.q+ +b.dataset.d);ov()},
- add:()=>{const m=CATS[sh.c].it[sh.i],d=isD(sh.c),l={n:m[0],s:SZ[sh.s],t:d?sh.t.slice().sort():[],su:d?sh.su:'',ic:d?sh.ic:'',q:sh.q,p:price()};
+ add:()=>{const m=CATS[sh.c].it[sh.i],d=isD(sh.c),l={n:m[0],s:sh.s==='G'?'':SZ[sh.s],t:d?sh.t.slice().sort():[],su:d?sh.su:'',ic:d?sh.ic:'',q:sh.q,p:price()};
   const f=cart.find(x=>x.n===l.n&&x.s===l.s&&x.t.join()===l.t.join()&&x.su===l.su&&x.ic===l.ic);f?f.q+=l.q:cart.push(l);put('vk-c-cart',cart);sh=null;R();say('Đã thêm vào giỏ')},
  cart:()=>{panel='cart';ov()},
  dec:b=>{const i=+b.dataset.i;cart[i].q--;if(cart[i].q<1)cart.splice(i,1);put('vk-c-cart',cart);if(!cart.length)panel=null;R()},
