@@ -24,7 +24,7 @@ main{max-width:560px;margin:0 auto;padding:12px 14px 110px}
 .dots{position:absolute;bottom:8px;left:0;right:0;display:flex;justify-content:center;gap:6px}
 .dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.5)}.dots i.on{background:#fff}
 @media(prefers-reduced-motion:reduce){.sl{transition:none}}
-.cats{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;gap:8px;overflow-x:auto;padding:8px 0;background:var(--bg);margin:0 -14px;padding-left:14px;padding-right:14px}
+.cats{display:flex;flex-wrap:wrap;gap:8px;padding:8px 0 12px}.cats .chip{min-height:40px;padding:0 12px}.chip small{opacity:.7;font-weight:400;margin-left:5px}
 .chip{min-height:42px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);font-weight:600;background:var(--card);white-space:nowrap}
 .chip.on{background:var(--g);color:var(--gt);border-color:var(--g)}
 .card{display:flex;gap:12px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;margin-bottom:10px}
@@ -78,9 +78,9 @@ const G=[
 [['Cà Phê Sữa Đá',{M:20,L:25}],['Cà Phê Sương Sáo',{L:30}],['Cà Phê Kem Dẻo/Tiramisu',{L:32}],['Cà Phê Đen',{M:15,L:20}],['Cà Phê Muối',{M:22,L:27}],['Bạc Xỉu',{M:22,L:27}],['Cà Phê Matcha',{M:25,L:30}]]];
 const BM=[['Chả Cá',{C:20}],['Chả Cá Trứng',{C:25}],['Ốp La',{C:20}],['Chả Cá Lắc',{C:20}],['Chả Cá Đặc Biệt Khác',{C:30}]];
 const TTN=[['Móc Câu Truyền Thống 19',{G:38}],['Móc Câu Ngon 29',{G:58}],['Móc Câu Đặc Sản 37',{G:74}],['Móc Câu Đặc Biệt 45',{G:90}],['Móc Câu Hảo Hạng 60',{G:120}],['Tôm Nõn Hảo Hạng',{G:95}]];
-const FAV=['Trà Chanh Hà Nội','Trà Tắc','Trà Tắc Olong','Dừa Thơm Tắc','Chanh Giã Tay Lài','Trà Đào Cam Sả','Cam Mật Ong','Cà Phê Sữa Đá','Bạc Xỉu'];
+const FAV=['Dừa Thơm Tắc','Trà Tắc Olong','Chanh Giã Tay Lài','Trà Đào Cam Sả','Matcha Latte Sữa Tươi','Matcha Latte Sữa Hạt','Dừa Tươi Matcha','Cà Phê Kem Dẻo/Tiramisu','Cà Phê Matcha'];
 const GN=['Trà chanh, tắc','Chanh giã tay','Trà nhiệt đới','Matcha, dừa, sương sáo','Cà phê'];
-const CATS=[{n:'Bán chạy',it:FAV.map(x=>G.flat().find(m=>m[0]===x))},{n:'Bánh mì',k:1,it:BM},...G.map((it,i)=>({n:GN[i],it})),{n:'Trà Thái Nguyên',k:1,it:TTN}];
+const CATS=[{n:'Best Seller',it:FAV.map(x=>G.flat().find(m=>m[0]===x))},{n:'Bánh mì',k:1,it:BM},...G.map((it,i)=>({n:GN[i],it})),{n:'Trà Thái Nguyên',k:1,it:TTN}];
 const DEF=[{t:'Chào mừng đến '+CFG.SHOP,d:'Chọn món, điền thông tin, quán giao tận nơi cho bạn.'}];
 let CONF={banners:[],notice:'',closed:false,soldOut:[],perPoint:10000,threshold:100,gift:''};
 let cat=0,cart=LS('vk-c-cart',[]),prof=LS('vk-c-prof',{name:'',phone:'',addr:'',company:'',note:''}),pts=null,pay='cash',redeem=false,busy=false,bi=0,sh=null,panel=null,done=null,tm;
@@ -95,13 +95,15 @@ function bannerHtml(){const L=CONF.banners.length?CONF.banners:DEF;if(bi>=L.leng
  return `<div class="bn">${L.map((b,i)=>{const c=/^#[0-9a-f]{3,8}$/i.test(b.c||'')?b.c:'',im=/^https:\/\//.test(b.i||'')?b.i:'';
   return `<div class="sl ${i===bi?'on':''}" style="${c?'background:'+c+';':''}${im?`background-image:linear-gradient(90deg,rgba(0,0,0,.6),rgba(0,0,0,.1)),url('${esc(im)}');background-size:cover;background-position:center`:''}"><b>${esc(b.t)}</b><span>${esc(b.d)}</span></div>`}).join('')}<div class="dots">${L.map((_,i)=>`<i class="${i===bi?'on':''}"></i>`).join('')}</div></div>`}
 
+const catBar=()=>`<div class="cats">${CATS.map((x,i)=>`<button class="chip ${cat===i?'on':''}" data-a="cat" data-i="${i}">${esc(x.n)}<small>${x.it.length}</small></button>`).join('')}</div>`;
 function R(){
  const c=CATS[cat];
  $('#app').innerHTML=`<main><div class="top"><h1>${esc(CFG.SHOP)}</h1><button class="pill" data-a="pts">Điểm của tôi</button></div>
  ${CONF.closed?'<div class="notice cl">Quán tạm ngưng nhận đơn. Bạn vẫn xem được menu nhé.</div>':''}${CONF.notice?`<div class="notice">${esc(CONF.notice)}</div>`:''}
  ${bannerHtml()}
- <div class="cats">${CATS.map((x,i)=>`<button class="chip ${cat===i?'on':''}" data-a="cat" data-i="${i}">${esc(x.n)}</button>`).join('')}</div>
+ ${catBar()}
  ${c.it.map((m,i)=>{const so=sold(m[0]),ks=Object.keys(m[1]);return `<button class="card" data-a="open" data-i="${i}" ${so?'disabled':''}>${thumb(m[0],'th')}<div class="bd"><b>${esc(m[0])}</b><small>${ks.map(z=>(SZ[z]?SZ[z]+' ':'')+m[1][z]+'k').join(' · ')}</small>${so?'<span class="tag">Tạm hết</span>':''}</div></button>`}).join('')}
+ <p style="margin:16px 2px 0;color:var(--mut);font-size:14px;font-weight:600">Xem các mục khác</p>${catBar()}
  <p class="foot"><button data-a="theme">Giao diện sáng/tối</button></p></main>
  ${cart.length?`<div class="cartbar"><button class="big" data-a="cart"><span>Xem giỏ hàng (${sum(cart,l=>l.q)})</span><span>${fmt(total())}</span></button></div>`:''}`;
  ov()}
@@ -147,7 +149,7 @@ function vPts(){
  ${r?`<h3>Bạn có ${r.points} điểm</h3><div class="bar"><i style="width:${Math.min(100,Math.round(r.points/CONF.threshold*100))}%"></i></div><p class="msg">${r.points>=CONF.threshold?'Bạn đủ điểm đổi quà! Chọn "Dùng điểm" khi đặt đơn kế tiếp.':'Còn '+(CONF.threshold-r.points)+' điểm nữa là đổi được quà.'}</p>`:''}</div></div>`}
 
 function vDone(){
- const b=CFG.BANK,qr=pay==='bank'&&b.id&&b.acc?`<p class="msg">Chuyển khoản theo mã QR dưới đây (nội dung: <b>${esc(done.ref)}</b>). Quán sẽ xác nhận khi nhận được tiền.</p><img class="qr" alt="Mã QR chuyển khoản" src="https://img.vietqr.io/image/${encodeURIComponent(b.id)}-${encodeURIComponent(b.acc)}-compact2.png?amount=${done.total}&addInfo=${encodeURIComponent(done.ref)}&accountName=${encodeURIComponent(b.name)}">`:'';
+ const b=CFG.BANK,qr=pay==='bank'&&b.id&&b.acc?`<p class="msg">Chuyển khoản theo mã QR dưới đây (nội dung: <b>${esc(done.ref)}</b>). Quán sẽ xác nhận khi nhận được tiền.</p><img class="qr" alt="Mã QR chuyển khoản" src="https://img.vietqr.io/image/${encodeURIComponent(b.id)}-${encodeURIComponent(b.acc)}-compact2.png?amount=${done.total}&addInfo=${encodeURIComponent(done.ref)}&accountName=${encodeURIComponent(b.name)}"><p class="msg">Số tiền: <b>${fmt(done.total)}</b> (chưa gồm phí giao)<br>${b.label?esc(b.label)+' · ':''}STK: <b>${esc(b.acc)}</b> · Chủ TK: ${esc(b.name)}<br>Nội dung: <b>${esc(done.ref)}</b></p>`:'';
  return `<div class="ov" data-a="noop"><div class="sheet"><h3>${done.zalo?'Đã sao chép đơn, hãy dán vào Zalo':'Quán đã nhận đơn của bạn!'}</h3>
  ${done.id?`<p class="msg">Mã đơn: <b>${esc(done.id)}</b><br>Quán sẽ gọi hoặc nhắn Zalo xác nhận và báo phí giao.</p>`:''}
  ${done.zalo?`<p class="msg">Nếu Zalo chưa mở, bạn mở Zalo quán và dán nội dung sau:</p><textarea readonly rows="7" style="width:100%;border-radius:12px;border:1.5px solid var(--line);background:var(--card);padding:10px;font-size:13px">${esc(done.text)}</textarea>`:''}
@@ -195,7 +197,8 @@ const A={
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||!A[b.dataset.a])return;if(b.classList.contains('ov')&&e.target.closest('.sheet'))return;A[b.dataset.a](b)});
 document.addEventListener('input',e=>{const k={fn:'name',fp:'phone',fa:'addr',fc:'company',fo:'note'}[e.target.id];if(k){prof[k]=e.target.value;put('vk-c-prof',prof)}});
-document.addEventListener('error',e=>{const i=e.target;if(!i||i.tagName!=='IMG'||!i.dataset.s)return;if(!i.dataset.t){i.dataset.t=1;i.src='img/'+i.dataset.s+'.webp'}else i.remove()},true);
+const EX=['.jpeg','.png','.webp'];
+document.addEventListener('error',e=>{const i=e.target;if(!i||i.tagName!=='IMG'||!i.dataset.s)return;const k=+(i.dataset.t||0);if(k<EX.length){i.dataset.t=k+1;i.src='img/'+i.dataset.s+EX[k]}else i.remove()},true);
 setInterval(()=>{const L=CONF.banners.length?CONF.banners:DEF;if(L.length<2||matchMedia('(prefers-reduced-motion:reduce)').matches)return;bi=(bi+1)%L.length;
  document.querySelectorAll('.sl').forEach((e,i)=>e.classList.toggle('on',i===bi));document.querySelectorAll('.dots i').forEach((e,i)=>e.classList.toggle('on',i===bi))},5000);
 (async()=>{if(!CFG.API)return;try{const j=await api(CFG.API+'?action=config');if(j&&j.ok){Object.assign(CONF,j);R()}}catch(e){}})();
