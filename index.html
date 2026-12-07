@@ -103,7 +103,6 @@ function R(){
  ${bannerHtml()}
  ${catBar()}
  ${c.it.map((m,i)=>{const so=sold(m[0]),ks=Object.keys(m[1]);return `<button class="card" data-a="open" data-i="${i}" ${so?'disabled':''}>${thumb(m[0],'th')}<div class="bd"><b>${esc(m[0])}</b><small>${ks.map(z=>(SZ[z]?SZ[z]+' ':'')+m[1][z]+'k').join(' · ')}</small>${so?'<span class="tag">Tạm hết</span>':''}</div></button>`}).join('')}
- <p style="margin:16px 2px 0;color:var(--mut);font-size:14px;font-weight:600">Xem các mục khác</p>${catBar()}
  <p class="foot"><button data-a="theme">Giao diện sáng/tối</button></p></main>
  ${cart.length?`<div class="cartbar"><button class="big" data-a="cart"><span>Xem giỏ hàng (${sum(cart,l=>l.q)})</span><span>${fmt(total())}</span></button></div>`:''}`;
  ov()}
